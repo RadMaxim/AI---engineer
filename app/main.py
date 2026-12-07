@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from openai import OpenAI
 from dotenv import load_dotenv
 from typing import Literal
-
+from app.store import RESUME, VACANCIES, short_salary
 from fastapi import Response
 from fastapi import HTTPException
 
@@ -14,24 +14,18 @@ from openai import OpenAI, APIError
 import os
 from pydantic import BaseModel
 from starlette.responses import StreamingResponse
-from pathlib import Path
 load_dotenv(override=True)
 
 from dotenv import load_dotenv
 SYSTEM = """Отвечай как строгий тимлид на Код ревью"""
 MODEL = os.getenv("VLLM_MODEL")
-DATA = Path("data")
-VACANCIES = json.loads((DATA/"vacancies.json").read_text(encoding="utf-8"))
-RESUME = (DATA/"resume.md").read_text(encoding="utf-8")
+
 client = OpenAI(
     base_url=os.getenv("VLLM_BASE_URL"),
     api_key=os.getenv("VLLM_API_KEY"),
     max_retries=3
 )
 app = FastAPI()
-def short_salary(v: dict) -> str:
-    sign = {"RUB": "₽", "USD": "$", "EUR": "€"}[v["currency"]]
-    return f"{v['salary_from']:,}–{v['salary_to']:,} {sign}".replace(",", " ")
 
 def event(data:dict)->str:
     return f"data: {json.dumps(data, ensure_ascii=False)}\n\n"
