@@ -1,9 +1,15 @@
 from pathlib import Path
 import json
 
-DATA = Path("data")
-VACANCIES = json.loads((DATA/"vacancies.json").read_text(encoding="utf-8"))
-RESUME = (DATA/"resume.md").read_text(encoding="utf-8")
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA = BASE_DIR / "data"
+
+VACANCIES = json.loads(
+    (DATA / "vacancies.json").read_text(encoding="utf-8")
+)
+
+RESUME = (DATA / "resume.md").read_text(encoding="utf-8")
+
 
 APPLICATIONS = []
 
